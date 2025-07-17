@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 class ManageInterface(Service):
-    def stats(self, ctx, data):
+    async def stats(self, ctx, data):
         time_run = ctx.app.service.time_run
         time_now = datetime.now()
         uptime = time_now - time_run
@@ -16,6 +16,6 @@ class ManageInterface(Service):
         }
         return stat
 
-    def reconfig(self, ctx, data):
+    async def reconfig(self, ctx, data):
         ctx.app.service.setupconf('Web Call')
         return {'status': 'ok'}
