@@ -1,6 +1,6 @@
 aiohappyeyeballs==2.6.1
 aiohttp==3.12.14
-aiohttp_jrpc @ git+https://github.com/zloidemon/aiohttp_jrpc.git@70a0e06d10036d97a2cfc349ca40a8c65e12f897
+aiohttp_jrpc=0.2.0
 aiosignal==1.4.0
 attrs==25.3.0
 frozenlist==1.7.0
