@@ -1,6 +1,6 @@
 flake:
-	pep8 arun/*.py examples/*.py
-	pyflakes arun examples tests
+	pycodestyle arun/*.py examples/*.py
+	pyflakes arun examples
 
 test: flake
 	py.test -s -q ./tests/

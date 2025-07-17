@@ -21,19 +21,18 @@ class NewApp(ARunService):
         }
         return sigs
 
-    @asyncio.coroutine
-    def display_date(self):
+    async def display_date(self):
         self.stats['xxx'] = 0
         while True:
             log.error('%s',
                       self.config.get('main', 'test'),
                       extra={'code': '33010'})
             self.stats['xxx'] += 1
-            yield from asyncio.sleep(1)
+            await asyncio.sleep(1)
 
-    @asyncio.coroutine
-    def run(self):
-        yield from self.display_date()
+    async def run(self):
+        await self.display_date()
+
 
 args = {
     '--example': {'help': 'Example argument'}

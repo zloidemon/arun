@@ -95,12 +95,11 @@ class ARun(object):
         else:
             logging.config.dictConfig(LOGGING_CONF(self))
 
-    @asyncio.coroutine
-    def __init_manage(self):
+    async def __init_manage(self):
         try:
             try:
                 manage_ip = self.config.get('manage', 'ip')
-            except:
+            except Exception:
                 manage_ip = '127.0.0.1'
                 self.log.warning(
                     'init default IPv4 %s address for mange interface',
@@ -108,7 +107,7 @@ class ARun(object):
 
             try:
                 manage_port = self.config.getint('manage', 'port')
-            except:
+            except Exception:
                 manage_port = self.free_port(manage_ip)
                 self.log.warning(
                     'got free port %s for mange interface',
@@ -116,7 +115,7 @@ class ARun(object):
 
             try:
                 manage_location = self.config.get('manage', 'location')
-            except:
+            except Exception:
                 manage_location = '/manage'
                 self.log.warning(
                     'init default value %s for mange interface',
@@ -132,18 +131,17 @@ class ARun(object):
             self.log.info('starting manage interface on http://%s:%s%s',
                           manage_ip, manage_port, manage_location)
 
-            yield from self.loop.create_server(manage.make_handler(),
-                                               manage_ip, manage_port)
+            await self.loop.create_server(
+                manage.make_handler(), manage_ip, manage_port)
         except Exception:
             self.log.critical('can not init manage interface\n%s',
                               traceback.format_exc())
 
-    @asyncio.coroutine
-    def __init(self, application):
+    async def __init(self, application):
         if self.args.manage:
-            yield from self.__init_manage()
+            await self.__init_manage()
 
-        yield from application.run()
+        await application.run()
 
     def setupconf(self, reason='no reason'):
         self.log.info('reload configuration: %s', reason)

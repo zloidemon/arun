@@ -10,7 +10,7 @@ class CounterFilter(logging.Filter):
         try:
             code = record.code
             self.stats['codes'][code] += 1
-        except:
+        except Exception:
             pass
 
         if record.levelname in ['ERROR', 'CRITICAL', 'WARNING']:

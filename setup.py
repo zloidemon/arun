@@ -19,7 +19,7 @@ def read_version():
 def read(f):
     return open(os.path.join(os.path.dirname(__file__), f)).read().strip()
 
-install_requires = ['aiohttp_jrpc>=0.1.0','setproctitle']
+install_requires = ['aiohttp_jrpc>=0.2.0','setproctitle>=1.3.6']
 tests_require = install_requires + ['pytest']
 
 
@@ -42,8 +42,9 @@ setup(name='arun',
           'Intended Audience :: System Administrators',
           'License :: OSI Approved :: BSD License',
           'Programming Language :: Python :: 3',
-          'Programming Language :: Python :: 3.4',
-          'Programming Language :: Python :: 3.5',
+          'Programming Language :: Python :: 3.11',
+          'Programming Language :: Python :: 3.12',
+          'Programming Language :: Python :: 3.13',
           'Programming Language :: Python',
           'Topic :: System :: Boot',
           'Topic :: System :: Systems Administration'],
